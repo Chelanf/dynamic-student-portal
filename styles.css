@@ -3,49 +3,28 @@
     background-color: #f4f7fb;
     margin: 0;
 }
-h1, h2 {
-    color: navy;
-}
+h1, h2 { color: navy; }
 header, footer {
     background-color: #0b3d91;
     color: white;
     padding: 16px;
 }
-nav a {
-    color: white;
+nav { display: flex; gap: 16px; }
+nav a { color: white; }
+main { padding: 16px; }
+.home-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
 }
-main {
-    padding: 16px;
-}
-img, iframe {
-    width: 100%;
-    max-width: 700px;
-    height: auto;
-}
-iframe {
-    height: 300px;
-    border: 0;
-}
-table {
-    border-collapse: collapse;
-    width: 100%;
-}
-th, td {
-    border: 1px solid #333;
-    padding: 8px;
-}
-form {
-    background-color: white;
-    padding: 16px;
-    max-width: 460px;
-}
-label, input, select, fieldset {
-    display: block;
-    margin-bottom: 12px;
-}
-button {
-    background-color: #c45c26;
-    color: white;
-    padding: 10px 16px;
-    border: none;
+img, iframe { width: 100%; max-width: 700px; height: auto; }
+iframe { height: 300px; border: 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #333; padding: 8px; }
+form { background-color: white; padding: 16px; max-width: 460px; }
+label, input, select, fieldset { display: block; margin-bottom: 12px; }
+button { background-color: #c45c26; color: white; padding: 10px 16px; border: none; }
+@media (max-width: 700px) {
+    .home-grid { grid-template-columns: 1fr; }
+    nav { flex-direction: column; }
 }
