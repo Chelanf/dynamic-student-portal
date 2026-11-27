@@ -10,10 +10,9 @@ if (yearOfStudy === 1) {
 for (let number = 1; number <= 5; number++) {
     console.log(number);
 }
-let students = ["Faith Chelangat", "Brian Otieno", "Amina Hassan", "Cynthia Mwangi", "David Kiptoo"];
-function addStudentToPage(name) {
+function addStudentToPage(student) {
     let item = document.createElement("li");
-    item.textContent = name;
+    item.textContent = student.name + ", " + student.course + ", Year " + student.year;
     document.getElementById("student-list").appendChild(item);
 }
 function displayAllStudents(list) {
@@ -21,12 +20,20 @@ function displayAllStudents(list) {
     for (let i = 0; i < list.length; i++) {
         addStudentToPage(list[i]);
     }
+    document.getElementById("student-heading").textContent = "Registered students: " + list.length;
 }
 let showButton = document.getElementById("show-students");
 if (showButton) {
     showButton.addEventListener("click", function () {
-        displayAllStudents(students);
-        showButton.disabled = true;
+        fetch("students.json")
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                displayAllStudents(data);
+                showButton.disabled = true;
+            })
+            .catch(function () {
+                document.getElementById("student-heading").textContent = "Could not load students";
+            });
     });
 }
 let form = document.getElementById("register-form");
