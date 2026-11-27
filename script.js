@@ -1,14 +1,16 @@
-﻿alert("Welcome to the Dynamic Student Portal");
-console.log("Portal loaded for Faith Chelangat");
-let studentName = "Faith Chelangat";
-let yearOfStudy = 1;
-if (yearOfStudy === 1) {
-    console.log(studentName + " is a first year student");
-} else {
-    console.log(studentName + " is a continuing student");
-}
-for (let number = 1; number <= 5; number++) {
-    console.log(number);
+﻿if (document.getElementById("show-students")) {
+    alert("Welcome to the Dynamic Student Portal");
+    console.log("Portal loaded for Faith Chelangat");
+    let studentName = "Faith Chelangat";
+    let yearOfStudy = 1;
+    if (yearOfStudy === 1) {
+        console.log(studentName + " is a first year student");
+    } else {
+        console.log(studentName + " is a continuing student");
+    }
+    for (let number = 1; number <= 5; number++) {
+        console.log(number);
+    }
 }
 let namePattern = /^[A-Za-z ]+$/;
 let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -35,23 +37,39 @@ function displayAllStudents(list) {
     }
     document.getElementById("student-heading").textContent = "Registered students: " + list.length;
 }
+function savedStudents() {
+    let saved = localStorage.getItem("registeredStudents");
+    if (!saved) {
+        return [];
+    }
+    return JSON.parse(saved);
+}
+function rememberStudent(student) {
+    let saved = savedStudents();
+    saved.push({ name: student.name, email: student.email, course: student.course, year: student.year });
+    localStorage.setItem("registeredStudents", JSON.stringify(saved));
+}
 let showButton = document.getElementById("show-students");
 if (showButton) {
     showButton.addEventListener("click", function () {
         fetch("students.json")
             .then(function (response) { return response.json(); })
-            .then(function (data) {
-                let students = [];
-                for (let i = 0; i < data.length; i++) {
-                    students.push(new Student(data[i].name, data[i].email, data[i].course, data[i].year));
-                }
-                displayAllStudents(students);
-                showButton.disabled = true;
-            })
-            .catch(function () {
-                document.getElementById("student-heading").textContent = "Could not load students";
-            });
+            .then(function (data) { showStudents(data); })
+            .catch(function () { showStudents([]); });
     });
+}
+function showStudents(data) {
+    let students = [];
+    let all = data.concat(savedStudents());
+    for (let i = 0; i < all.length; i++) {
+        students.push(new Student(all[i].name, all[i].email, all[i].course, all[i].year));
+    }
+    if (students.length === 0) {
+        document.getElementById("student-heading").textContent = "Could not load students. Open the page with Live Server.";
+        return;
+    }
+    displayAllStudents(students);
+    showButton.disabled = true;
 }
 let form = document.getElementById("register-form");
 if (form) {
@@ -72,6 +90,7 @@ if (form) {
         }
         event.preventDefault();
         let learner = new Student(name, email, course, 1);
+        rememberStudent(learner);
         message.textContent = "Saved: " + learner.getSummary();
     });
 }

@@ -42,6 +42,8 @@ th, td { border: 1px solid #c5ced6; padding: 8px; text-align: left; }
 th { background-color: #e7eef6; }
 form { max-width: 460px; background-color: transparent; padding: 0; }
 input, select { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 4px; }
+input[type="radio"], input[type="checkbox"] { width: auto; margin-right: 6px; }
+#form-message { font-weight: bold; color: #0b3d91; }
 label, fieldset { display: block; margin-bottom: 12px; }
 fieldset label { display: inline-block; margin-right: 16px; }
 button { background-color: #c45c26; color: white; padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; }
