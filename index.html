@@ -22,13 +22,41 @@
         <section>
             <h1>Welcome to the Dynamic Student Portal</h1>
             <p>Hello. My name is Faith Chelangat, registration number INTE/ON/1627/05/26. This is my Kabarak University student portal.</p>
-            <h2 id="student-heading">Registered students: 0</h2>
-            <button id="show-students" type="button">Show Registered Students</button>
+            <div class="list-top">
+                <h2 id="student-heading">Registered students: 0</h2>
+                <button id="show-students" type="button">Show Registered Students</button>
+            </div>
             <ul id="student-list"></ul>
         </section>
         <aside>
-            <h2>This term</h2>
-            <p>Open the timetable, then register for your course.</p>
+            <h2>Manage students</h2>
+            <form id="manage-form">
+                <label for="student-name">Full name</label>
+                <input type="text" id="student-name" required>
+                <label for="student-email">Email</label>
+                <input type="email" id="student-email" required>
+                <label for="student-course">Course</label>
+                <select id="student-course" required>
+                    <option value="">Choose a course</option>
+                    <option>Information Technology</option>
+                    <option>Business Information Technology</option>
+                    <option>Computer Science</option>
+                    <option>Data Science</option>
+                </select>
+                <label for="student-year">Year of study</label>
+                <select id="student-year" required>
+                    <option value="">Choose a year</option>
+                    <option value="1">Year 1</option>
+                    <option value="2">Year 2</option>
+                    <option value="3">Year 3</option>
+                    <option value="4">Year 4</option>
+                </select>
+                <div class="form-buttons">
+                    <button id="save-student" type="submit">Add Student</button>
+                    <button id="cancel-edit" type="button" class="secondary" hidden>Cancel</button>
+                </div>
+                <p id="manage-message"></p>
+            </form>
         </aside>
     </main>
     <footer>
