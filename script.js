@@ -10,9 +10,22 @@ if (yearOfStudy === 1) {
 for (let number = 1; number <= 5; number++) {
     console.log(number);
 }
+let namePattern = /^[A-Za-z ]+$/;
+let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+class Student {
+    constructor(name, email, course, year) {
+        this.name = name;
+        this.email = email;
+        this.course = course;
+        this.year = year;
+    }
+    getSummary() {
+        return this.name + ", " + this.course + ", Year " + this.year;
+    }
+}
 function addStudentToPage(student) {
     let item = document.createElement("li");
-    item.textContent = student.name + ", " + student.course + ", Year " + student.year;
+    item.textContent = student.getSummary();
     document.getElementById("student-list").appendChild(item);
 }
 function displayAllStudents(list) {
@@ -28,7 +41,11 @@ if (showButton) {
         fetch("students.json")
             .then(function (response) { return response.json(); })
             .then(function (data) {
-                displayAllStudents(data);
+                let students = [];
+                for (let i = 0; i < data.length; i++) {
+                    students.push(new Student(data[i].name, data[i].email, data[i].course, data[i].year));
+                }
+                displayAllStudents(students);
                 showButton.disabled = true;
             })
             .catch(function () {
@@ -40,9 +57,21 @@ let form = document.getElementById("register-form");
 if (form) {
     form.addEventListener("submit", function (event) {
         let name = document.getElementById("fullname").value.trim();
-        if (name === "") {
+        let email = document.getElementById("email").value.trim();
+        let course = document.getElementById("course").value;
+        let message = document.getElementById("form-message");
+        if (!namePattern.test(name)) {
             event.preventDefault();
-            alert("Please enter your full name");
+            message.textContent = "Name must contain letters and spaces only";
+            return;
         }
+        if (!emailPattern.test(email)) {
+            event.preventDefault();
+            message.textContent = "Enter a valid email address";
+            return;
+        }
+        event.preventDefault();
+        let learner = new Student(name, email, course, 1);
+        message.textContent = "Saved: " + learner.getSummary();
     });
 }
