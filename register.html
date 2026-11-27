@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Dynamic Student Portal</title>
+</head>
+<body>
+    <header>
+        <p>Dynamic Student Portal</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="timetable.html">Timetable</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Student Registration</h1>
+        <form id="register-form">
+            <label for="fullname">Full name</label>
+            <input type="text" id="fullname" name="fullname" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob" name="dob" required>
+            <label for="course">Course of study</label>
+            <select id="course" name="course" required>
+                <option value="">Choose a course</option>
+                <option>Information Technology</option>
+                <option>Business Information Technology</option>
+                <option>Computer Science</option>
+                <option>Data Science</option>
+            </select>
+            <fieldset>
+                <legend>Gender</legend>
+                <label><input type="radio" name="gender" value="Female" required> Female</label>
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+            </fieldset>
+            <label><input type="checkbox" id="terms" required> I agree to the terms</label>
+            <button type="submit">Register</button>
+            <p id="form-message"></p>
+        </form>
+        <h2>Admission requirements</h2>
+        <ul>
+            <li>KCSE certificate or equivalent</li>
+            <li>A valid email address</li>
+            <li>A passport photo</li>
+        </ul>
+        <h2>Registration steps</h2>
+        <ol>
+            <li>Fill in the form</li>
+            <li>Agree to the terms</li>
+            <li>Submit the form</li>
+        </ol>
+    </main>
+    <footer>
+        <p>&copy; 2026 Faith Chelangat, Kabarak University</p>
+    </footer>
+</body>
+</html>
